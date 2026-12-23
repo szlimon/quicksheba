@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<section class="hero">
+    <h1>Book trusted home services online</h1>
+    <p>Find verified electricians, plumbers, cleaners and technicians in Bangladesh.</p>
+</section>
+
+<section>
+    <h2>Our services</h2>
+    <ul class="services">
+        {% for service in services %}
+        <li>{{ service }}</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

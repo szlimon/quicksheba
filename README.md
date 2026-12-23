@@ -41,6 +41,27 @@ QuickSheba uses a relational database with these tables:
 
 Customer, ServiceProvider, Admin, Service, ProviderService, Booking, Payment, Review, Offer, Complaint
 
+## How to run
+
+Built with Python and Django. SQLite is used during development, so no database server is needed.
+
+On Windows (PowerShell), from the project folder:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe src\manage.py migrate
+.venv\Scripts\python.exe src\manage.py runserver
+```
+
+Then open http://localhost:8000
+
+To run the tests:
+
+```powershell
+.venv\Scripts\python.exe src\manage.py test src
+```
+
 ## Folder structure
 
 | Folder | Contents |
