@@ -91,6 +91,16 @@ nav a:hover { color: var(--purple); }
 /* Footer */
 .site-footer { background: var(--dark); color: #d9d2f0; padding: 24px 0; }
 .site-footer p { margin: 4px 0; }
+.footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+}
+/* White box, because the dark part of the logo is hard to see on the dark footer */
+.footer-logo { padding: 8px 14px; border-radius: 10px; background: #fefefe; }
+.footer-text { text-align: right; }
 
 /* Phones and small tablets */
 @media (max-width: 760px) {
@@ -99,4 +109,6 @@ nav a:hover { color: var(--purple); }
     .hero { padding: 36px 0; }
     .hero h1 { font-size: 32px; }
     .steps { grid-template-columns: 1fr; }
+    .footer-row { flex-direction: column; }
+    .footer-text { text-align: center; }
 }
