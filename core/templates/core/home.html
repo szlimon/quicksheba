@@ -1,0 +1,46 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}QuickSheba | Home services in Bangladesh{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-row">
+        <div class="hero-text">
+            <h1>Book trusted <span>home services</span> online</h1>
+            <p>Find a verified electrician, plumber, cleaner or technician without leaving home.</p>
+            <a class="button" href="#services">See our services</a>
+        </div>
+        <img class="hero-image" src="{% static 'core/hero.jpg' %}" alt="Three QuickSheba workers in front of a house">
+    </div>
+</section>
+
+<section class="section" id="services">
+    <div class="container">
+        <h2>Our services</h2>
+        <div class="cards">
+            {% for service in services %}
+            <article class="card">
+                <h3>{{ service.name }}</h3>
+                <p>{{ service.text }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-white" id="how-it-works">
+    <div class="container">
+        <h2>How it works</h2>
+        <ol class="steps">
+            {% for step in steps %}
+            <li>
+                <span class="step-number">{{ forloop.counter }}</span>
+                <h3>{{ step.title }}</h3>
+                <p>{{ step.text }}</p>
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>
+{% endblock %}
