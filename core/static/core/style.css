@@ -25,7 +25,7 @@ h1, h2, h3 { color: var(--dark); line-height: 1.2; }
 .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
 /* Header */
-.site-header { background: #fcfbfe; border-bottom: 1px solid var(--border); }
+.site-header { background: #fefefe; border-bottom: 1px solid var(--border); }
 .header-row {
     display: flex;
     flex-wrap: wrap;
@@ -35,18 +35,17 @@ h1, h2, h3 { color: var(--dark); line-height: 1.2; }
     padding-top: 12px;
     padding-bottom: 12px;
 }
-.logo { display: block; height: 44px; }
+.logo { display: block; height: 48px; }
 nav { display: flex; gap: 24px; }
 nav a { color: var(--dark); font-weight: 600; text-decoration: none; }
 nav a:hover { color: var(--purple); }
 
-/* Hero */
-.hero { background: var(--dark); padding: 64px 0; }
-.hero-row { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-.hero h1 { color: #fff; font-size: 46px; margin: 0 0 16px; }
+/* Banner and hero */
+.banner { display: block; width: 100%; height: auto; }
+.hero { background: var(--dark); padding: 48px 0; text-align: center; }
+.hero h1 { color: #fff; font-size: 42px; margin: 0 0 12px; }
 .hero h1 span { color: var(--orange); }
-.hero p { color: #d9d2f0; font-size: 18px; margin: 0 0 28px; }
-.hero-image { width: 100%; border-radius: 16px; }
+.hero p { color: #d9d2f0; font-size: 18px; margin: 0 0 24px; }
 .button {
     display: inline-block;
     padding: 12px 24px;
@@ -95,7 +94,9 @@ nav a:hover { color: var(--purple); }
 
 /* Phones and small tablets */
 @media (max-width: 760px) {
-    .hero { padding: 40px 0; }
-    .hero-row, .steps { grid-template-columns: 1fr; }
-    .hero h1 { font-size: 34px; }
+    /* The banner is very wide, so on phones show only the workers */
+    .banner { height: 210px; object-fit: cover; object-position: 50% 50%; }
+    .hero { padding: 36px 0; }
+    .hero h1 { font-size: 32px; }
+    .steps { grid-template-columns: 1fr; }
 }
