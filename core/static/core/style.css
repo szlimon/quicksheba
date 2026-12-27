@@ -62,6 +62,7 @@ nav a[aria-current] { border-color: var(--orange); }
 
 /* Buttons and search */
 .button {
+    display: inline-block;
     padding: 14px 28px;
     border: 0;
     border-radius: 10px;
@@ -69,6 +70,7 @@ nav a[aria-current] { border-color: var(--orange); }
     color: var(--dark);
     font: inherit;
     font-weight: 700;
+    text-decoration: none;
     cursor: pointer;
 }
 .button:hover { background: #ffb947; }
@@ -161,31 +163,73 @@ nav a[aria-current] { border-color: var(--orange); }
 .price small { font-weight: 400; font-size: 14px; color: var(--text); }
 .card-arrow { color: var(--purple); font-size: 20px; }
 
-/* How it works */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 0; padding: 0; list-style: none; }
-.steps li { position: relative; }
-/* Line that joins one step to the next */
-.steps li:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    top: 24px;
-    left: 64px;
-    right: -16px;
-    border-top: 2px dashed #6d5bb0;
+/* How it works: each step has a small picture on top and the text below */
+.section-dark .section-head p { margin: 0; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.steps > li { display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: #fff; color: var(--text); }
+.step-picture {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    height: 176px;
+    padding: 24px;
+    background: #d9cffa;
+    color: var(--dark);
+    font-size: 15px;
+    font-weight: 600;
 }
+.step-text { position: relative; padding: 36px 24px 26px; }
 .step-number {
+    position: absolute;
+    top: -24px;
+    left: 24px;
     display: grid;
     place-items: center;
     width: 48px;
     height: 48px;
+    border: 4px solid #fff;
     border-radius: 50%;
     background: var(--orange);
     color: var(--dark);
     font-weight: 700;
-    font-size: 20px;
+    font-size: 18px;
 }
-.steps h3 { margin: 16px 0 4px; }
-.steps p { margin: 0; }
+.section-dark .steps h3 { margin: 0 0 6px; color: var(--dark); font-size: 20px; }
+.step-text p { margin: 0; }
+.steps-action { margin: 32px 0 0; text-align: center; }
+
+/* The small pictures inside the steps */
+.mini-row, .mini-days span { border-radius: 10px; background: #fff; }
+.mini-row { display: flex; align-items: center; gap: 10px; padding: 11px 14px; }
+.mini-row b { margin-left: auto; }
+.mini-row .icon { width: 20px; height: 20px; }
+.mini-days { display: flex; gap: 8px; }
+.mini-days span { flex: 1; padding: 10px 4px; text-align: center; }
+.step-picture .mini-picked { background: var(--purple); color: #fff; }
+.mini-status { margin: 0 auto; padding: 0; list-style: none; }
+.mini-status li { position: relative; padding: 0 0 16px 34px; line-height: 22px; }
+.mini-status li:last-child { padding-bottom: 0; }
+.mini-status li::before {
+    content: '\2713';
+    position: absolute;
+    left: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--purple);
+    color: #fff;
+    font-size: 13px;
+    text-align: center;
+}
+.mini-status li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 22px;
+    bottom: 0;
+    border-left: 2px solid var(--purple);
+}
 
 /* Why QuickSheba */
 .why { display: grid; grid-template-columns: 2fr 3fr; gap: 48px; }
@@ -231,6 +275,13 @@ nav a[aria-current] { border-color: var(--orange); }
 .footer-links a:hover { text-decoration: underline; }
 .footer-text { text-align: right; }
 
+/* Tablets: the step pictures are narrow, so save some space */
+@media (min-width: 761px) and (max-width: 960px) {
+    .step-picture { padding: 16px; font-size: 14px; }
+    .mini-row { padding: 11px 12px; white-space: nowrap; }
+    .mini-row .icon { display: none; }
+}
+
 /* Phones and small tablets */
 @media (max-width: 760px) {
     html { scroll-padding-top: 16px; }
@@ -245,7 +296,6 @@ nav a[aria-current] { border-color: var(--orange); }
     .section-short { padding: 28px 0 44px; }
     .steps, .why, .detail { grid-template-columns: 1fr; }
     .why { gap: 28px; }
-    .steps li:not(:last-child)::after { display: none; }
     .detail-title .icon-box { width: 56px; height: 56px; }
     .footer-row { flex-direction: column; }
     .footer-text { text-align: center; }

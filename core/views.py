@@ -5,12 +5,6 @@ from .models import Service
 
 CATEGORIES = [value for value, label in Service.CATEGORIES]
 
-STEPS = [
-    {'title': 'Choose a service', 'text': 'Find the work you need done and see the price.'},
-    {'title': 'Pick a date and time', 'text': 'Select a time slot that suits you.'},
-    {'title': 'Relax at home', 'text': 'A verified worker comes and does the job.'},
-]
-
 # From the survey in our first report.
 REASONS = [
     {'problem': 'Charges are unclear or too high', 'answer': 'Every service shows its starting price first.'},
@@ -24,7 +18,6 @@ def home(request):
     context = {
         'services': Service.objects.all()[:5],
         'categories': CATEGORIES,
-        'steps': STEPS,
         'reasons': REASONS,
     }
     return render(request, 'core/home.html', context)

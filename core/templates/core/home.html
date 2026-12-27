@@ -37,16 +37,58 @@
 
 <section class="section section-dark" id="how-it-works">
     <div class="container">
-        <h2>How it works</h2>
+        <div class="section-head">
+            <h2>How it works</h2>
+            <p>Three steps from a broken fan to a working one.</p>
+        </div>
+        {# The small pictures are decoration, so screen readers skip them #}
         <ol class="steps">
-            {% for step in steps %}
             <li>
-                <span class="step-number">{{ forloop.counter }}</span>
-                <h3>{{ step.title }}</h3>
-                <p>{{ step.text }}</p>
+                <div class="step-picture" aria-hidden="true">
+                    <div class="mini-row mini-picked">
+                        {% include 'core/icon.html' with category='Electrical' %} Fan repair <b>Tk 300</b>
+                    </div>
+                    <div class="mini-row">
+                        {% include 'core/icon.html' with category='Plumbing' %} Tap repair <b>Tk 350</b>
+                    </div>
+                </div>
+                <div class="step-text">
+                    <span class="step-number">1</span>
+                    <h3>Choose a service</h3>
+                    <p>Find the work you need done and see the starting price.</p>
+                </div>
             </li>
-            {% endfor %}
+            <li>
+                <div class="step-picture" aria-hidden="true">
+                    <div class="mini-days">
+                        <span>Fri</span><span class="mini-picked">Sat</span><span>Sun</span><span>Mon</span>
+                    </div>
+                    <div class="mini-days">
+                        <span>10 am</span><span>12 pm</span><span class="mini-picked">4 pm</span>
+                    </div>
+                </div>
+                <div class="step-text">
+                    <span class="step-number">2</span>
+                    <h3>Pick a date and time</h3>
+                    <p>Select a time slot when you will be at home.</p>
+                </div>
+            </li>
+            <li>
+                <div class="step-picture" aria-hidden="true">
+                    <ul class="mini-status">
+                        <li>Worker verified</li>
+                        <li>On the way</li>
+                        <li>Job done</li>
+                    </ul>
+                </div>
+                <div class="step-text">
+                    <span class="step-number">3</span>
+                    <h3>Relax at home</h3>
+                    <p>A verified worker comes at your time and does the job.</p>
+                </div>
+            </li>
         </ol>
+        <p class="steps-action"><a class="button" href="{% url 'service_list' %}">Choose a service</a></p>
     </div>
 </section>
 
