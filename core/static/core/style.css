@@ -106,8 +106,35 @@ nav a[aria-current] { border-color: var(--orange); }
 .chip[aria-current] { background: var(--purple); border-color: var(--purple); color: #fff; }
 .chip[aria-current] .icon { color: #fff; }
 
-/* Home: banner with the search panel over its lower edge */
-.banner { display: block; width: 100%; height: auto; }
+/* Home: banner. The picture is empty on the left, and the text sits there. */
+.banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 42.85vw; /* same shape as the picture */
+    max-height: 640px;
+    padding-bottom: 28px;
+    background: #56208f;
+}
+.banner .container { position: relative; width: 100%; }
+.banner-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.banner-text { max-width: min(38vw, 500px); }
+.banner h1 { margin: 0 0 14px; color: #fff; font-size: clamp(28px, 4.2vw, 58px); font-weight: 700; line-height: 1.15; }
+.banner h1 span { display: block; color: #ffd60a; }
+.banner p { margin: 0 0 24px; color: #fff; font-size: clamp(15px, 1.5vw, 20px); line-height: 1.5; }
+.banner-button {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 40px;
+    background: #ffd60a;
+    color: var(--dark);
+    font-size: clamp(15px, 1.4vw, 19px);
+    font-weight: 700;
+    text-decoration: none;
+}
+.banner-button:hover { background: #ffe35c; }
+
+/* The search panel sits over the lower edge of the banner */
 .search-panel {
     position: relative;
     margin-top: -36px;
@@ -116,8 +143,7 @@ nav a[aria-current] { border-color: var(--orange); }
     background: #fff;
     box-shadow: var(--shadow);
 }
-.search-panel h1 { margin: 0 0 8px; font-size: 36px; }
-.search-panel p { margin: 0 0 20px; font-size: 18px; }
+.search-panel h2 { margin: 0 0 18px; font-size: 28px; }
 .search-panel .search { max-width: none; }
 .search-panel .chips { margin-top: 20px; }
 
@@ -287,10 +313,15 @@ nav a[aria-current] { border-color: var(--orange); }
     html { scroll-padding-top: 16px; }
     .site-header { position: static; }
     nav { gap: 22px; }
-    /* The banner is very wide, so on phones show only the workers */
-    .banner { height: 210px; object-fit: cover; }
+    /* On phones the text comes first and the workers go below it */
+    .banner { flex-direction: column-reverse; height: auto; max-height: none; padding: 32px 0 0; }
+    .banner-text { max-width: none; }
+    .banner h1 { font-size: 36px; }
+    .banner p { font-size: 17px; }
+    .banner-image { position: static; height: auto; margin-top: 24px; aspect-ratio: 8 / 7; object-position: 87% 0; }
     .search-panel { margin-top: -24px; padding: 24px 20px; }
-    .search-panel h1, .page-head h1 { font-size: 28px; }
+    .search-panel h2 { font-size: 24px; }
+    .page-head h1 { font-size: 28px; }
     .button { padding: 14px 18px; }
     .section { padding: 44px 0; }
     .section-short { padding: 28px 0 44px; }

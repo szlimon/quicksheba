@@ -4,12 +4,20 @@
 {% block title %}QuickSheba | Home services in Bangladesh{% endblock %}
 
 {% block content %}
-<img class="banner" src="{% static 'core/banner.webp' %}" alt="Three QuickSheba workers in front of a house">
+<section class="banner">
+    <img class="banner-image" src="{% static 'core/home-banner.webp' %}" alt="An electrician, a plumber and a cleaner in front of a house">
+    <div class="container">
+        <div class="banner-text">
+            <h1>Book Trusted <span>Home Services</span> Online</h1>
+            <p>Verified plumbers, electricians, AC technicians and cleaners, just a click away.</p>
+            <a class="banner-button" href="{% url 'service_list' %}">Book a Service <span aria-hidden="true">&rarr;</span></a>
+        </div>
+    </div>
+</section>
 
 <div class="container">
     <section class="search-panel">
-        <h1>What needs fixing at home today?</h1>
-        <p>Find a verified electrician, plumber, cleaner or technician without going out.</p>
+        <h2>What needs fixing at home today?</h2>
         {% include 'core/search_form.html' %}
         <div class="chips">
             {% for category in categories %}
