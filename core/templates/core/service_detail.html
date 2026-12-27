@@ -1,0 +1,27 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ service.service_name }} | QuickSheba{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <p><a href="{% url 'service_list' %}">&larr; All services</a></p>
+
+        <article class="detail">
+            <span class="tag">{{ service.category }}</span>
+            <h1 class="page-title">{{ service.service_name }}</h1>
+            <p class="price">From Tk {{ service.base_price }}</p>
+            <p>{{ service.description }}</p>
+        </article>
+
+        {% if related %}
+        <h2 class="related-title">More {{ service.category }} services</h2>
+        <div class="cards">
+            {% for service in related %}
+            {% include 'core/service_card.html' %}
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

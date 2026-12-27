@@ -1,14 +1,7 @@
-from django.shortcuts import render
+from django.db.models import Q
+from django.shortcuts import get_object_or_404, render
 
-# These lists are written by hand for now.
-# The services will come from the database when the Service table is ready.
-SERVICES = [
-    {'name': 'Electrical repair', 'text': 'Fans, lights, switches and wiring.'},
-    {'name': 'Plumbing', 'text': 'Leaking taps, pipes and bathroom fittings.'},
-    {'name': 'AC servicing', 'text': 'Cleaning, gas refill and repair.'},
-    {'name': 'Home cleaning', 'text': 'Rooms, kitchen and bathroom cleaning.'},
-    {'name': 'Appliance repair', 'text': 'Fridge, washing machine and oven repair.'},
-]
+from .models import Service
 
 STEPS = [
     {'title': 'Choose a service', 'text': 'Find the work you need done and see the price.'},
@@ -18,5 +11,31 @@ STEPS = [
 
 
 def home(request):
-    context = {'services': SERVICES, 'steps': STEPS}
+    # Only the first five services; the Services page shows all of them.
+    context = {'services': Service.objects.all()[:5], 'steps': STEPS}
     return render(request, 'core/home.html', context)
+
+
+def word_starts_with(field, query):
+    """Match the start of any word, so "ac" finds "AC" but not "machine"."""
+    return Q(**{f'{field}__istartswith': query}) | Q(**{f'{field}__icontains': f' {query}'})
+
+
+def service_list(request):
+    query = request.GET.get('q', '').strip()
+    services = Service.objects.all()
+    if query:
+        services = services.filter(
+            word_starts_with('service_name', query)
+            | word_starts_with('category', query)
+            | word_starts_with('summary', query)
+        )
+    context = {'services': services, 'query': query}
+    return render(request, 'core/service_list.html', context)
+
+
+def service_detail(request, service_id):
+    service = get_object_or_404(Service, service_id=service_id)
+    related = Service.objects.filter(category=service.category).exclude(service_id=service_id)
+    context = {'service': service, 'related': related}
+    return render(request, 'core/service_detail.html', context)

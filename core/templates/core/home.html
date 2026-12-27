@@ -10,7 +10,7 @@
     <div class="container">
         <h1>Book trusted <span>home services</span> online</h1>
         <p>Find a verified electrician, plumber, cleaner or technician without leaving home.</p>
-        <a class="button" href="#services">See our services</a>
+        <a class="button" href="{% url 'service_list' %}">See our services</a>
     </div>
 </section>
 
@@ -19,12 +19,10 @@
         <h2>Our services</h2>
         <div class="cards">
             {% for service in services %}
-            <article class="card">
-                <h3>{{ service.name }}</h3>
-                <p>{{ service.text }}</p>
-            </article>
+            {% include 'core/service_card.html' %}
             {% endfor %}
         </div>
+        <p class="more"><a href="{% url 'service_list' %}">See all services</a></p>
     </div>
 </section>
 

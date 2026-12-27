@@ -1,0 +1,6 @@
+<a class="card" href="{{ service.get_absolute_url }}">
+    <span class="tag">{{ service.category }}</span>
+    <h3>{{ service.service_name }}</h3>
+    <p>{{ service.summary }}</p>
+    <p class="price">From Tk {{ service.base_price }}</p>
+</a>
