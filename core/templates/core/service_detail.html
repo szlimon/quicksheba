@@ -3,16 +3,32 @@
 {% block title %}{{ service.service_name }} | QuickSheba{% endblock %}
 
 {% block content %}
-<section class="section">
+<section class="page-head">
     <div class="container">
-        <p><a href="{% url 'service_list' %}">&larr; All services</a></p>
+        <a class="back" href="{% url 'service_list' %}">&larr; All services</a>
+        <div class="detail-title">
+            <span class="icon-box">{% include 'core/icon.html' with category=service.category %}</span>
+            <div>
+                <h1>{{ service.service_name }}</h1>
+                <p>{{ service.summary }}</p>
+            </div>
+        </div>
+    </div>
+</section>
 
-        <article class="detail">
-            <span class="tag">{{ service.category }}</span>
-            <h1 class="page-title">{{ service.service_name }}</h1>
-            <p class="price">From Tk {{ service.base_price }}</p>
-            <p>{{ service.description }}</p>
-        </article>
+<section class="section section-short">
+    <div class="container">
+        <div class="detail">
+            <article class="panel">
+                <h2>What we do</h2>
+                <p>{{ service.description }}</p>
+            </article>
+            <aside class="panel price-panel">
+                <p>Starting price</p>
+                <p class="big-price">Tk {{ service.base_price }}</p>
+                <p>Category: {{ service.category }}</p>
+            </aside>
+        </div>
 
         {% if related %}
         <h2 class="related-title">More {{ service.category }} services</h2>

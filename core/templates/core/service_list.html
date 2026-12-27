@@ -3,30 +3,37 @@
 {% block title %}Services | QuickSheba{% endblock %}
 
 {% block content %}
-<section class="section">
+<section class="page-head">
     <div class="container">
-        <h1 class="page-title">Our services</h1>
+        <h1>Our services</h1>
+        <p>See the starting price before you decide.</p>
+        {% include 'core/search_form.html' %}
+    </div>
+</section>
 
-        <form class="search" method="get" action="{% url 'service_list' %}">
-            <label for="q">Search services</label>
-            <div class="search-row">
-                <input type="search" id="q" name="q" value="{{ query }}" placeholder="For example: fan, AC, cleaning">
-                <button class="button" type="submit">Search</button>
-            </div>
-        </form>
+<section class="section section-short">
+    <div class="container">
+        <div class="chips">
+            <a class="chip" href="{% url 'service_list' %}" {% if not selected and not query %}aria-current="true"{% endif %}>All</a>
+            {% for category in categories %}
+            <a class="chip" href="{% url 'service_list' %}?category={{ category }}" {% if category == selected %}aria-current="true"{% endif %}>
+                {% include 'core/icon.html' %} {{ category }}
+            </a>
+            {% endfor %}
+        </div>
 
         {% if query %}
-        <p>
-            {{ services|length }} result{{ services|length|pluralize }} for "{{ query }}".
-            <a href="{% url 'service_list' %}">Show all services</a>
-        </p>
+        <p class="result-count">{{ services|length }} result{{ services|length|pluralize }} for "{{ query }}"</p>
         {% endif %}
 
         <div class="cards">
             {% for service in services %}
             {% include 'core/service_card.html' %}
             {% empty %}
-            <p>No services to show.</p>
+            <div class="empty">
+                <h2>No services to show.</h2>
+                <p>Try another word, or <a href="{% url 'service_list' %}">see all services</a>.</p>
+            </div>
             {% endfor %}
         </div>
     </div>

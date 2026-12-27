@@ -6,27 +6,36 @@
 {% block content %}
 <img class="banner" src="{% static 'core/banner.webp' %}" alt="Three QuickSheba workers in front of a house">
 
-<section class="hero">
-    <div class="container">
-        <h1>Book trusted <span>home services</span> online</h1>
-        <p>Find a verified electrician, plumber, cleaner or technician without leaving home.</p>
-        <a class="button" href="{% url 'service_list' %}">See our services</a>
-    </div>
-</section>
+<div class="container">
+    <section class="search-panel">
+        <h1>What needs fixing at home today?</h1>
+        <p>Find a verified electrician, plumber, cleaner or technician without going out.</p>
+        {% include 'core/search_form.html' %}
+        <div class="chips">
+            {% for category in categories %}
+            <a class="chip" href="{% url 'service_list' %}?category={{ category }}">
+                {% include 'core/icon.html' %} {{ category }}
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+</div>
 
 <section class="section" id="services">
     <div class="container">
-        <h2>Our services</h2>
+        <div class="section-head">
+            <h2>Our services</h2>
+            <a href="{% url 'service_list' %}">See all services &rarr;</a>
+        </div>
         <div class="cards">
             {% for service in services %}
             {% include 'core/service_card.html' %}
             {% endfor %}
         </div>
-        <p class="more"><a href="{% url 'service_list' %}">See all services</a></p>
     </div>
 </section>
 
-<section class="section section-white" id="how-it-works">
+<section class="section section-dark" id="how-it-works">
     <div class="container">
         <h2>How it works</h2>
         <ol class="steps">
@@ -38,6 +47,23 @@
             </li>
             {% endfor %}
         </ol>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container why">
+        <div>
+            <h2>Why we are building QuickSheba</h2>
+            <p>We asked 14 people about hiring home service workers. These were the problems they told us about most.</p>
+        </div>
+        <dl class="reasons">
+            {% for reason in reasons %}
+            <div>
+                <dt>{{ reason.problem }}</dt>
+                <dd>{{ reason.answer }}</dd>
+            </div>
+            {% endfor %}
+        </dl>
     </div>
 </section>
 {% endblock %}

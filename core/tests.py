@@ -31,6 +31,11 @@ class ServicePageTests(TestCase):
         self.assertContains(response, 'AC gas refill')
         self.assertNotContains(response, 'Washing machine repair')
 
+    def test_category_filter(self):
+        response = self.client.get(reverse('service_list'), {'category': 'Plumbing'})
+        self.assertContains(response, 'Tap and pipe repair')
+        self.assertNotContains(response, 'Fridge repair')
+
     def test_search_with_no_match(self):
         response = self.client.get(reverse('service_list'), {'q': 'zzz'})
         self.assertContains(response, 'No services to show.')

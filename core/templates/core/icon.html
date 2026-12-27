@@ -1,0 +1,16 @@
+{# Small line icon for a service category #}
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    {% if category == 'Electrical' %}
+    <path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12z"/>
+    {% elif category == 'Plumbing' %}
+    <path d="M12 3s6.5 6.8 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 9.8 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/>
+    {% elif category == 'AC' %}
+    <path d="M12 2.5v19M3.8 7.25l16.4 9.5M20.2 7.25 3.8 16.75M9.5 4 12 6.5 14.5 4M9.5 20l2.5-2.5 2.5 2.5"/>
+    {% elif category == 'Cleaning' %}
+    <path d="M10 4l1.8 5.2L17 11l-5.2 1.8L10 18l-1.8-5.2L3 11l5.2-1.8z"/><path d="M18.5 15v5M16 17.5h5M18.5 3v4M16.5 5h4"/>
+    {% elif category == 'Appliance' %}
+    <rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M6 10h12M9 5.5v2M9 13v3"/>
+    {% else %}
+    <path d="M4 11l8-7 8 7v9H4z"/>
+    {% endif %}
+</svg>

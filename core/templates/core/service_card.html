@@ -1,6 +1,9 @@
 <a class="card" href="{{ service.get_absolute_url }}">
-    <span class="tag">{{ service.category }}</span>
+    <span class="icon-box">{% include 'core/icon.html' with category=service.category %}</span>
     <h3>{{ service.service_name }}</h3>
     <p>{{ service.summary }}</p>
-    <p class="price">From Tk {{ service.base_price }}</p>
+    <span class="card-bottom">
+        <span class="price"><small>From</small> Tk {{ service.base_price }}</span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+    </span>
 </a>
