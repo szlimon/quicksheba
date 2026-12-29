@@ -1,0 +1,51 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Contact | QuickSheba{% endblock %}
+
+{% block content %}
+<style>
+    .form-field { margin-bottom: 18px; }
+    .contact-form label { display: block; margin-bottom: 6px; color: var(--dark); font-weight: 600; }
+    .contact-form input,
+    .contact-form textarea { display: block; width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; font: inherit; }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--purple); outline: 2px solid var(--lilac); }
+    .form-error { margin: 6px 0 0; color: #c62828; font-size: 14px; }
+    .form-success { margin: 0 0 20px; padding: 12px 16px; border-radius: 10px; background: var(--lilac); color: var(--dark); font-weight: 600; }
+</style>
+<section class="page-head">
+    <div class="container">
+        <h1>Contact us</h1>
+        <p>Have a question or a problem with a booking? Send us a message.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container detail">
+        <div class="panel">
+            {% for message in messages %}
+            <p class="form-success">{{ message }}</p>
+            {% endfor %}
+
+            <form class="contact-form" method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="form-field">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% for error in field.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                </div>
+                {% endfor %}
+                <button class="button" type="submit">Send message</button>
+            </form>
+        </div>
+
+        <aside class="panel">
+            <h2>Other ways to reach us</h2>
+            <p><strong>Phone:</strong> 01XXX-XXXXXX</p>
+            <p><strong>Email:</strong> support@example.com</p>
+            <p><strong>Address:</strong> Southeast University, Dhaka</p>
+        </aside>
+    </div>
+</section>
+{% endblock %}

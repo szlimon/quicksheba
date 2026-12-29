@@ -336,4 +336,36 @@ nav a[aria-current] { border-color: var(--orange); }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .card, .card:hover { transition: none; transform: none; }
+
+    /* Contact form */
+.form-field { margin-bottom: 18px; }
+.contact-form label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--dark);
+    font-weight: 600;
+}
+.contact-form input,
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font: inherit;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--purple);
+    outline: 2px solid var(--lilac);
+}
+.form-error { margin: 6px 0 0; color: #c62828; font-size: 14px; }
+.form-success {
+    margin: 0 0 20px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--lilac);
+    color: var(--dark);
+    font-weight: 600;
+}
 }

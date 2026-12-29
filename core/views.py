@@ -1,6 +1,8 @@
+from django.contrib import messages
 from django.db.models import Q
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 
+from .forms import ContactForm
 from .models import Service
 
 CATEGORIES = [value for value, label in Service.CATEGORIES]
@@ -55,5 +57,18 @@ def service_detail(request, service_id):
     context = {'service': service, 'related': related}
     return render(request, 'core/service_detail.html', context)
 
+
 def about(request):
     return render(request, 'core/about.html', {'reasons': REASONS})
+
+
+def contact(request):
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Thank you! We got your message and will reply soon.')
+            return redirect('contact')
+    else:
+        form = ContactForm()
+    return render(request, 'core/contact.html', {'form': form})
