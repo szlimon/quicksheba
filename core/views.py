@@ -54,3 +54,6 @@ def service_detail(request, service_id):
     related = Service.objects.filter(category=service.category).exclude(service_id=service_id)
     context = {'service': service, 'related': related}
     return render(request, 'core/service_detail.html', context)
+
+def about(request):
+    return render(request, 'core/about.html', {'reasons': REASONS})

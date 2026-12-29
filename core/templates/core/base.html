@@ -21,6 +21,7 @@
                 <a href="{% url 'home' %}" {% if page == 'home' %}aria-current="page"{% endif %}>Home</a>
                 <a href="{% url 'service_list' %}" {% if page == 'service_list' or page == 'service_detail' %}aria-current="page"{% endif %}>Services</a>
                 <a href="{% url 'home' %}#how-it-works">How it works</a>
+                <a href="{% url 'about' %}" {% if page == 'about' %}aria-current="page"{% endif %}>About</a>
             </nav>
         </div>
     </header>
