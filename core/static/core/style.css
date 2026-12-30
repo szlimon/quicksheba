@@ -30,6 +30,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 
 .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
 .icon { width: 24px; height: 24px; flex: none; }
+.nowrap { white-space: nowrap; }
 
 /* Header */
 .site-header {
