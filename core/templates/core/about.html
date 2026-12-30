@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+
+{% block title %}About | QuickSheba{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div class="container">
+        <h1>About QuickSheba</h1>
+        <p>Book trusted home service workers in Bangladesh, from home.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container why">
+        <div>
+            <h2>Why we built it</h2>
+            <p>Home service workers often do not come on time, and they ask for too much money.
+               In our survey of 14 people, 8 said that charges were unclear or too high.</p>
+        </div>
+        <dl class="reasons">
+            {% for reason in reasons %}
+            <div>
+                <dt>{{ reason.problem }}</dt>
+                <dd>{{ reason.answer }}</dd>
+            </div>
+            {% endfor %}
+        </dl>
+    </div>
+</section>
+
+<section class="section section-dark">
+    <div class="container">
+        <h2>Our team</h2>
+        <p>Group 06, CSE 346.1, Southeast University</p>
+        <p>Md Sadikuzzaman, Saraboni Akter, Masud Ahmed, Tanima Akter Zim</p>
+        <p class="steps-action"><a class="button" href="{% url 'service_list' %}">Browse services</a></p>
+    </div>
+</section>
+{% endblock %}

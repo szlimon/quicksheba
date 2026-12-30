@@ -28,3 +28,19 @@ class Service(models.Model):
 
     def get_absolute_url(self):
         return reverse('service_detail', args=[self.service_id])
+
+
+class ContactMessage(models.Model):
+    """A message sent from the Contact page."""
+
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+    phone = models.CharField(max_length=20, blank=True)
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.name} ({self.created_at:%d %b %Y})'
