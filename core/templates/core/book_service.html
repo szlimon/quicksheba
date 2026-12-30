@@ -1,0 +1,36 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Book {{ service.service_name }} | QuickSheba{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div class="container">
+        <a class="back" href="{{ service.get_absolute_url }}">&larr; {{ service.service_name }}</a>
+        <h1>Book a service</h1>
+        <p>Tell us where and when you need the work done.</p>
+    </div>
+</section>
+
+<section class="section section-short">
+    <div class="container detail">
+        <div class="panel">
+            {% if form.errors %}
+            <p class="form-alert" role="alert">Your booking is not saved yet. Please fix the fields marked below.</p>
+            {% endif %}
+            <form class="site-form" method="post" novalidate>
+                {% csrf_token %}
+                {% include 'core/form_fields.html' %}
+                <button class="button" type="submit">Confirm booking</button>
+            </form>
+        </div>
+
+        <aside class="panel price-panel">
+            <span class="icon-box">{% include 'core/icon.html' with category=service.category %}</span>
+            <h2>{{ service.service_name }}</h2>
+            <p>Starting price</p>
+            <p class="big-price">Tk {{ service.base_price }}</p>
+            <p>Pay in cash after the job is done.</p>
+        </aside>
+    </div>
+</section>
+{% endblock %}

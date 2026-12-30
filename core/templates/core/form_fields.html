@@ -1,0 +1,24 @@
+{# Draws every field of a form with its label and errors #}
+{% for field in form %}
+{% if field.use_fieldset %}
+<fieldset class="form-field">
+    <legend>{{ field.label }}</legend>
+    <div class="slots">
+        {% for option in field %}
+        <label class="slot">{{ option.tag }} <span>{{ option.choice_label }}</span></label>
+        {% endfor %}
+    </div>
+    {% for error in field.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+</fieldset>
+{% else %}
+<div class="form-field">
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field }}
+    {% if field.errors %}
+    <div id="{{ field.id_for_label }}_error">
+        {% for error in field.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+{% endfor %}

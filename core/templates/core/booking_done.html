@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Booking received | QuickSheba{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div class="container">
+        <h1>Booking received</h1>
+        <p>Thank you, {{ booking.customer.name }}. We will call {{ booking.customer.phone }} to confirm.</p>
+    </div>
+</section>
+
+<section class="section section-short">
+    <div class="container">
+        <div class="panel booking-summary">
+            <h2>Booking no. {{ booking.booking_id }}</h2>
+            <dl>
+                <div><dt>Service</dt><dd>{{ booking.service.service_name }}</dd></div>
+                <div><dt>Date</dt><dd>{{ booking.booking_date|date:"l, j F Y" }}</dd></div>
+                <div><dt>Time</dt><dd>{{ booking.get_time_slot_display }}</dd></div>
+                <div><dt>Address</dt><dd>{{ booking.address }}</dd></div>
+                {% if booking.note %}<div><dt>Note</dt><dd>{{ booking.note }}</dd></div>{% endif %}
+                <div><dt>Starting price</dt><dd>Tk {{ booking.service.base_price }}</dd></div>
+                <div><dt>Status</dt><dd>{{ booking.get_status_display }}</dd></div>
+            </dl>
+            <a class="button" href="{% url 'service_list' %}">Book another service</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

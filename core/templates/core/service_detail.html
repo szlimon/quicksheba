@@ -27,6 +27,7 @@
                 <p>Starting price</p>
                 <p class="big-price">Tk {{ service.base_price }}</p>
                 <p>Category: {{ service.category }}</p>
+                <a class="button" href="{% url 'book_service' service.service_id %}">Book now</a>
             </aside>
         </div>
 

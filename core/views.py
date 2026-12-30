@@ -2,8 +2,8 @@ from django.contrib import messages
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import ContactForm
-from .models import Service
+from .forms import BookingForm, ContactForm
+from .models import Booking, Customer, Service
 
 CATEGORIES = [value for value, label in Service.CATEGORIES]
 
@@ -56,6 +56,35 @@ def service_detail(request, service_id):
     related = Service.objects.filter(category=service.category).exclude(service_id=service_id)
     context = {'service': service, 'related': related}
     return render(request, 'core/service_detail.html', context)
+
+
+def book_service(request, service_id):
+    service = get_object_or_404(Service, service_id=service_id)
+    if request.method == 'POST':
+        form = BookingForm(request.POST)
+        if form.is_valid():
+            # Use the same customer row again if this person has booked before.
+            customer, created = Customer.objects.get_or_create(
+                name=form.cleaned_data['name'],
+                phone=form.cleaned_data['phone'],
+            )
+            booking = form.save(commit=False)
+            booking.customer = customer
+            booking.service = service
+            booking.save()
+            # Remember it in this browser only, so nobody else can open the booking.
+            request.session['last_booking'] = booking.booking_id
+            return redirect('booking_done')
+    else:
+        form = BookingForm()
+    return render(request, 'core/book_service.html', {'service': service, 'form': form})
+
+
+def booking_done(request):
+    booking = Booking.objects.filter(booking_id=request.session.get('last_booking')).first()
+    if booking is None:
+        return redirect('service_list')
+    return render(request, 'core/booking_done.html', {'booking': booking})
 
 
 def about(request):

@@ -44,3 +44,53 @@ class ContactMessage(models.Model):
 
     def __str__(self):
         return f'{self.name} ({self.created_at:%d %b %Y})'
+
+
+class Customer(models.Model):
+    """A person who books a service."""
+
+    customer_id = models.AutoField(primary_key=True)
+    name = models.CharField(max_length=100)
+    phone = models.CharField(max_length=11)
+
+    class Meta:
+        ordering = ['name']
+
+    def __str__(self):
+        return f'{self.name} ({self.phone})'
+
+
+class Booking(models.Model):
+    """One booking: which customer wants which service, and when."""
+
+    TIME_SLOTS = [
+        ('10:00', '10 am'),
+        ('12:00', '12 pm'),
+        ('14:00', '2 pm'),
+        ('16:00', '4 pm'),
+        ('18:00', '6 pm'),
+    ]
+    STATUSES = [
+        ('Pending', 'Pending'),
+        ('Accepted', 'Accepted'),
+        ('Completed', 'Completed'),
+        ('Cancelled', 'Cancelled'),
+    ]
+
+    booking_id = models.AutoField(primary_key=True)
+    # PROTECT stops a customer or service from being deleted while it has bookings.
+    customer = models.ForeignKey(Customer, on_delete=models.PROTECT)
+    service = models.ForeignKey(Service, on_delete=models.PROTECT)
+    # The address is here, because one customer can book for different places.
+    address = models.CharField(max_length=250)
+    booking_date = models.DateField()
+    time_slot = models.CharField(max_length=5, choices=TIME_SLOTS)
+    note = models.CharField(max_length=250, blank=True)
+    status = models.CharField(max_length=10, choices=STATUSES, default='Pending')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'Booking {self.booking_id}: {self.service}'
